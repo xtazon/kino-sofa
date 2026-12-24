@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- The number is for Bluetooth: the microphone of a TV remote. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>KinoSofa</AssemblyName>
+    <RootNamespace>KinoSofa</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DefaultItemExcludes>$(DefaultItemExcludes);installer\**</DefaultItemExcludes>
+    <Version>1.0.0</Version>
+    <Product>Kino Sofa</Product>
+    <Description>Filmų grotuvas lietuvių ir anglų kalba</Description>
+    <NeutralLanguage>lt</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- No folder names of the computer that built it -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <!-- The speech models are not in the repository, see README.md. Without it the app is built without the voice. -->
+    <WithVoice Condition="Exists('$(MSBuildProjectDirectory)\speech-lt\model.int8.onnx')">true</WithVoice>
+    <DefineConstants Condition="'$(WithVoice)' == 'true'">$(DefineConstants);VOICE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibVLCSharp.WPF" Version="3.10.2" />
+    <PackageReference Include="NAudio.WinMM" Version="3.4.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.4" Condition="'$(WithVoice)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="web\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The parts of the official VLC 3.0.24 (videolan.org) that local movies need. No internet, playlists, archives, scripts or
+         subtitles: what is not here cannot be attacked by a bad file. A new movie format may need one more part. The NuGet package
+         of VLC has no libpacketizer_a52_plugin.dll, and without it AC3 sound in AVI movies is silent. -->
+    <Content Include="vlc\**" Link="libvlc\win-x64\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Everything in Lithuanian and in English: texts, tips, words for the search, descriptions of movies by IMDb number. -->
+    <Content Include="lt\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="en\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="movie-categories.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="movie-names.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Trailers chosen by hand: IMDb number and YouTube ids, best first. -->
+    <Content Include="trailers.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="THIRD-PARTY.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="speech-lt\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="speech-en\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

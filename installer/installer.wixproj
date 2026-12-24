@@ -1,0 +1,9 @@
+﻿<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>KinoSofaSetup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <DefaultCompressionLevel>high</DefaultCompressionLevel>
+    <!-- The checks do not fit an installer for one Windows user that needs no administrator. -->
+    <SuppressValidation>true</SuppressValidation>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,28 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Kino Sofa" Manufacturer="Kino Sofa" Version="1.0.0" Language="1063" Codepage="1257"
+           UpgradeCode="34AEA073-4A3E-4FD4-82A5-F609A2945136" Scope="perUser" Compressed="yes">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Jau įdiegta naujesnė versija." />
+    <MediaTemplate EmbedCab="yes" />
+    <!-- Always write every file. Otherwise an update skips files with a lower version number (VLC 3.0.24 to 3.0.23) and they end up missing. -->
+    <Property Id="REINSTALLMODE" Value="amus" />
+    <Icon Id="AppIcon" SourceFile="..\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="KinoSofa" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main">
+      <Files Directory="INSTALLFOLDER" Include="publish\**" />
+      <Component Id="Shortcuts" Directory="INSTALLFOLDER" Guid="A8DFCC7A-A323-4E53-908E-E127E768C89F">
+        <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="Kino Sofa" Target="[INSTALLFOLDER]KinoSofa.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <Shortcut Id="MenuShortcut" Directory="ProgramMenuFolder" Name="Kino Sofa" Target="[INSTALLFOLDER]KinoSofa.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\KinoSofa" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

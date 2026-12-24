@@ -1,0 +1,17 @@
+bin/
+obj/
+installer/publish/
+installer/bin/
+installer/obj/
+*.msi
+# Speech models, see README.md
+speech-lt/
+speech-en/
+# Keys and movies never go to GitHub
+tmdb-key.txt
+*.key
+*.secret
+.env
+*.mkv
+*.mp4
+*.avi

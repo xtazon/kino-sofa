@@ -1,0 +1,43 @@
+{
+  "help": [
+    { "name": "Watch", "say": "play · pause · continue · from the beginning · close", "movie": true },
+    { "name": "Next", "say": "next · next episode · previous movie · surprise me", "movie": true },
+    { "name": "Sound", "say": "louder · quieter · volume fifty · mute", "movie": true },
+    { "name": "Skip", "say": "forward · back · five minutes forward · go to minute forty", "movie": true },
+    { "name": "Ask", "say": "what movie is this · how much is left · what time is it", "movie": true },
+    { "name": "Find", "say": "something funny about gangsters · play Casino · similar movies", "movie": true },
+    { "name": "Lists", "say": "movies · series · comedies · best movies · continue watching", "movie": false },
+    { "name": "Rate", "say": "I like it · I don't like it", "movie": true },
+    { "name": "Bedtime", "say": "turn off in an hour · turn off after the movie · don't turn off", "movie": true },
+    { "name": "Tips", "say": "hide tips · show tips · close the player", "movie": false }
+  ],
+  "tips": [
+    { "place": "any", "name": "help", "say": "what can you do", "what": "all commands" },
+    { "place": "any", "name": "sleep", "say": "turn off in an hour", "what": "handy at bedtime" },
+    { "place": "any", "name": "clock", "say": "what time is it", "what": "I will show the time" },
+    { "place": "trailer", "name": "play", "say": "play", "what": "the movie starts at once" },
+    { "place": "trailer", "name": "next", "say": "next", "what": "another movie" },
+    { "place": "trailer", "name": "previous", "say": "previous movie", "what": "I will go back to it" },
+    { "place": "trailer", "name": "similar", "say": "similar movies", "what": "I will find more like this" },
+    { "place": "trailer", "name": "dislike", "say": "I don't like it", "what": "I will show it less often" },
+    { "place": "trailer", "name": "like", "say": "I like it", "what": "I will remember that" },
+    { "place": "trailer", "name": "search", "say": "I want a good movie for tonight", "what": "I will pick four movies" },
+    { "place": "trailer", "name": "quieter", "say": "quieter", "what": "the trailer gets quieter" },
+    { "place": "library", "name": "unfinished", "say": "continue watching", "what": "from where you stopped" },
+    { "place": "library", "name": "best", "say": "best movies", "what": "the highest ratings" },
+    { "place": "library", "name": "random", "say": "surprise me", "what": "I will choose a movie for you" },
+    { "place": "library", "name": "category", "say": "show comedies", "what": "I will open the category" },
+    { "place": "library", "name": "open", "say": "play Casino", "what": "I will open a movie by its title" },
+    { "place": "library", "name": "down", "say": "down", "what": "I will move the page" },
+    { "place": "search", "name": "choose", "say": "the second one", "what": "I will open the second movie" },
+    { "place": "search", "name": "search", "say": "a sad story that makes you cry", "what": "I search by meaning" },
+    { "place": "search", "name": "search", "say": "a nineties movie about the mafia", "what": "you can say the years too" },
+    { "place": "movie", "name": "about", "say": "what movie is this", "what": "its title and story" },
+    { "place": "movie", "name": "left", "say": "how much is left", "what": "and when it ends" },
+    { "place": "movie", "name": "jump", "say": "five minutes forward", "what": "or back" },
+    { "place": "movie", "name": "goto", "say": "go to minute forty", "what": "to the right place" },
+    { "place": "movie", "name": "volume", "say": "volume fifty", "what": "from zero to a hundred" },
+    { "place": "movie", "name": "stopAfter", "say": "turn off after the movie", "what": "no other movie will start" },
+    { "place": "movie", "name": "restart", "say": "from the beginning", "what": "the movie starts again" }
+  ]
+}

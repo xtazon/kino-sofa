@@ -1,0 +1,43 @@
+{
+  "help": [
+    { "name": "Žiūrėti", "say": "žiūrėti · pauzė · tęsk · iš pradžių · uždaryk", "movie": true },
+    { "name": "Toliau", "say": "toliau · kita serija · ankstesnis filmas · nustebink mane", "movie": true },
+    { "name": "Garsas", "say": "garsiau · tyliau · garsas penkiasdešimt · be garso", "movie": true },
+    { "name": "Persukti", "say": "pirmyn · atgal · penkias minutes pirmyn · eik į keturiasdešimtą minutę", "movie": true },
+    { "name": "Paklausti", "say": "koks čia filmas · kiek liko · kiek valandų", "movie": true },
+    { "name": "Rasti", "say": "kas nors juokingo apie banditus · įjunk Kazino · panašūs filmai", "movie": true },
+    { "name": "Sąrašai", "say": "filmai · serialai · komedijos · geriausi filmai · ko nebaigiau žiūrėti", "movie": false },
+    { "name": "Įvertinti", "say": "patinka · nepatinka", "movie": true },
+    { "name": "Prieš miegą", "say": "išjunk po valandos · išjunk po filmo · neišjunk", "movie": true },
+    { "name": "Patarimai", "say": "paslėpk patarimus · rodyk patarimus · uždaryk grotuvą", "movie": false }
+  ],
+  "tips": [
+    { "place": "any", "name": "help", "say": "ką tu moki", "what": "visos komandos" },
+    { "place": "any", "name": "sleep", "say": "išjunk po valandos", "what": "patogu prieš miegą" },
+    { "place": "any", "name": "clock", "say": "kiek valandų", "what": "parodysiu laiką" },
+    { "place": "trailer", "name": "play", "say": "žiūrėti", "what": "filmas prasidės iš karto" },
+    { "place": "trailer", "name": "next", "say": "toliau", "what": "kitas filmas" },
+    { "place": "trailer", "name": "previous", "say": "ankstesnis filmas", "what": "grįšiu prie jo" },
+    { "place": "trailer", "name": "similar", "say": "panašūs filmai", "what": "rasiu tokių pat" },
+    { "place": "trailer", "name": "dislike", "say": "nepatinka", "what": "rodysiu rečiau" },
+    { "place": "trailer", "name": "like", "say": "patinka", "what": "pažymėsiu, kad patiko" },
+    { "place": "trailer", "name": "search", "say": "noriu gero filmo vakarui", "what": "parinksiu keturis filmus" },
+    { "place": "trailer", "name": "quieter", "say": "tyliau", "what": "anonsas bus tylesnis" },
+    { "place": "library", "name": "unfinished", "say": "ko nebaigiau žiūrėti", "what": "tęsime nuo tos pačios vietos" },
+    { "place": "library", "name": "best", "say": "geriausi filmai", "what": "aukščiausi įvertinimai" },
+    { "place": "library", "name": "random", "say": "nustebink mane", "what": "išrinksiu filmą už jus" },
+    { "place": "library", "name": "category", "say": "rodyk komedijas", "what": "atidarysiu kategoriją" },
+    { "place": "library", "name": "open", "say": "įjunk Kazino", "what": "atidarysiu filmą pagal pavadinimą" },
+    { "place": "library", "name": "down", "say": "žemyn", "what": "paslinksiu puslapį" },
+    { "place": "search", "name": "choose", "say": "antras", "what": "atidarysiu antrą filmą" },
+    { "place": "search", "name": "search", "say": "liūdna istorija iki ašarų", "what": "ieškau pagal prasmę" },
+    { "place": "search", "name": "search", "say": "dešimtojo dešimtmečio filmas apie mafiją", "what": "galima pasakyti ir metus" },
+    { "place": "movie", "name": "about", "say": "koks čia filmas", "what": "pavadinimas ir apie ką jis" },
+    { "place": "movie", "name": "left", "say": "kiek liko", "what": "ir kada baigsis" },
+    { "place": "movie", "name": "jump", "say": "penkias minutes pirmyn", "what": "arba atgal" },
+    { "place": "movie", "name": "goto", "say": "eik į keturiasdešimtą minutę", "what": "į reikiamą vietą" },
+    { "place": "movie", "name": "volume", "say": "garsas penkiasdešimt", "what": "nuo nulio iki šimto" },
+    { "place": "movie", "name": "stopAfter", "say": "išjunk po filmo", "what": "kitas nebeprasidės" },
+    { "place": "movie", "name": "restart", "say": "iš pradžių", "what": "filmas prasidės iš naujo" }
+  ]
+}

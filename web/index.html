@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://pictures.example data:; frame-src https://www.youtube.com">
+<!-- YouTube refuses to play (error 153) when it cannot see which app is asking. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kino Sofa</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Texts come from lt\texts.json or en\texts.json: data-t names the text. -->
+
+<div id="home">
+  <header>
+    <div id="logo">KINO SOFA</div>
+    <button id="mic" class="main" data-t="voice"></button>
+    <span id="busy" role="status"></span>
+    <span class="tip"></span>
+    <button class="quiet language"></button>
+    <button id="quit" class="quiet" data-t="quit"></button>
+  </header>
+  <nav id="categories" class="choices"></nav>
+  <main id="rows"></main>
+  <footer data-t="credits"></footer>
+</div>
+
+<!-- Search with the voice: what to say on the left, the best movies on the right -->
+<section id="find" hidden>
+  <div class="findbar">
+    <button id="q-back" class="quiet" data-t="toMovies"></button>
+    <button id="q-mic" class="main" data-t="voice"></button>
+    <div id="q-text" role="status"></div>
+    <span class="tip"></span>
+  </div>
+  <div class="findmain">
+    <div id="q-examples"></div>
+    <div id="q-results"></div>
+  </div>
+</section>
+
+<div id="scroll">
+  <button id="up">▲</button>
+  <button id="down">▼</button>
+</div>
+
+<!-- One movie: trailer and pictures on the left, information on the right -->
+<section id="show" hidden>
+  <div id="backdrop"></div>
+  <button class="quiet language"></button>
+  <nav id="s-rail">
+    <h2 data-t="chooseCategory"></h2>
+    <div id="s-categories"></div>
+  </nav>
+  <span class="tip"></span>
+  <div class="stage">
+    <div class="media">
+      <div id="screen">
+        <div id="trailer"></div>
+        <div id="cover">
+          <span id="s-message" role="status"></span>
+        </div>
+      </div>
+      <div id="s-shots"></div>
+    </div>
+    <div class="text"><div id="s-info">
+      <div class="head">
+        <img id="s-poster" alt="">
+        <div>
+          <h1 id="s-title"></h1>
+          <div id="s-facts" class="facts"></div>
+        </div>
+      </div>
+      <p id="s-description"></p>
+      <div id="s-series" hidden>
+        <div id="s-seen"></div>
+        <div class="seenline"><i id="s-seenbar"></i></div>
+        <div id="s-seasons"></div>
+        <div id="s-episodes"></div>
+      </div>
+      <div id="s-icons" class="icons"></div>
+    </div></div>
+  </div>
+  <div class="actions">
+    <button id="s-back" class="quiet" data-t="toMovies"></button>
+    <button id="s-play" class="main"></button>
+    <button id="s-like" class="quiet vote"></button>
+    <button id="s-dislike" class="quiet vote"></button>
+    <span class="grow"></span>
+    <button id="s-next" class="quiet">
+      <img id="n-poster" alt="">
+      <span><small data-t="next"></small><b id="n-title"></b></span>
+      <i>▶</i>
+    </button>
+  </div>
+</section>
+
+<div id="voice" role="status" hidden></div>
+<!-- Small tips what can be said. One place on each screen, where nothing else is. -->
+<div id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

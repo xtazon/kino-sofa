@@ -1,0 +1,168 @@
+/* Every size is in rem, and 1rem follows the screen. The layout is therefore the same on a Full HD 45 inch
+   and a 4K 55 inch TV, only sharper, and the text stays readable from the sofa. */
+html { font-size: clamp(13px, min(1.3vw, 2.32vh), 64px); }
+:root { --bg: #0d0f14; --panel: #181b23; --line: #2b303c; --text: #f2f3f5; --dim: #aab0bd; --accent: #d92d31; --gold: #f5c518; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", sans-serif; line-height: 1.5; user-select: none; overflow: hidden; }
+button { font: inherit; color: inherit; }
+button { border: 0; border-radius: .4rem; padding: .7rem 1.4rem; min-height: 3rem; cursor: pointer; }
+button:focus-visible { outline: .2rem solid #fff; outline-offset: .12rem; }
+.main { background: var(--accent); font-weight: 600; }
+.main:hover { background: #ee4448; }
+.quiet { background: #ffffff1f; }
+.quiet:hover { background: #ffffff38; }
+.dim { color: var(--dim); font-size: .9rem; margin: .25rem 0 .75rem; }
+::-webkit-scrollbar { width: .6rem; height: .5rem; }
+::-webkit-scrollbar-thumb { background: #3a4050; border-radius: .3rem; }
+
+/* Library */
+#home { height: 100%; overflow-y: auto; }
+header { position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem; align-items: center; padding: 1.2rem 3rem; background: linear-gradient(#0d0f14 75%, #0d0f1400); }
+#logo { color: var(--gold); font-weight: 800; font-size: 1.4rem; letter-spacing: .06rem; white-space: nowrap; }
+#busy { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); font-size: .9rem; }
+header button { white-space: nowrap; }
+#rows { padding: .5rem 0 3rem; }
+.row h2 { margin: 1.3rem 3rem .2rem; font-size: 1.3rem; }
+.grid { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(12.4rem, 1fr)); gap: 1.6rem 1.2rem; padding: .8rem 6.4rem 1rem 3rem; }
+.card { min-width: 0; padding: 0; background: none; text-align: left; border-radius: .5rem; transition: transform .15s; }
+.card:hover, .card:focus-visible { transform: scale(1.05); }
+.art { position: relative; aspect-ratio: 2 / 3; border-radius: .5rem; overflow: hidden; background: linear-gradient(160deg, #2c3344, #171a22); }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art .name { padding: 1.1rem .9rem; font-size: 1.3rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.art .stars { position: absolute; top: .5rem; right: .5rem; background: #000c; color: var(--gold); border-radius: .25rem; padding: .05rem .45rem; font-size: .9rem; font-weight: 700; }
+.art .seen { position: absolute; left: 0; bottom: 0; height: .3rem; background: var(--accent); }
+.card b { display: block; margin-top: .5rem; font-weight: 600; line-height: 1.25; }
+.card small { color: var(--dim); font-size: .95rem; }
+.empty { text-align: center; margin: 18vh auto 0; max-width: 32rem; }
+.empty button { margin-top: .8rem; font-size: 1.15rem; padding: .75rem 1.8rem; }
+
+/* Trailer and movie information, side by side */
+#show { position: fixed; inset: 0; background: var(--bg); z-index: 10; overflow: hidden; }
+#backdrop { position: absolute; inset: -4rem; background: center/cover; filter: blur(1.5rem) brightness(.28); }
+/* Only icons. With the mouse on them the names open over the trailer, which keeps its place and goes on.
+   They close half a second after the mouse leaves, because an air mouse is never quite still. */
+#s-rail { position: absolute; left: 0; top: 0; bottom: 6.4rem; width: 5.2rem; padding: 1.4rem .7rem; overflow: hidden; background: #0d0f14b0; z-index: 2; display: flex; flex-direction: column; justify-content: center; transition: width .2s .5s, background .2s .5s; }
+#s-rail h2 { margin: 0 .8rem .9rem; font-size: 1.25rem; line-height: 1.25; white-space: nowrap; }
+#s-rail h2, #s-rail span { opacity: 0; transition: opacity .2s .5s; }
+#s-rail:hover, #s-rail:has(:focus-visible) { width: 19rem; background: #0d0f14f5; box-shadow: 0 0 2rem #000; transition-delay: 0s; }
+#s-rail:hover h2, #s-rail:hover span, #s-rail:has(:focus-visible) :is(h2, span) { opacity: 1; transition-delay: 0s; }
+#s-categories { min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+#s-categories button { flex: 0 1 3.8rem; min-height: 0; padding: 0 .9rem; display: flex; align-items: center; gap: 1.2rem; background: none; font-size: 1.2rem; text-align: left; white-space: nowrap; overflow: hidden; }
+#s-categories button:hover { background: #ffffff38; }
+#s-categories svg { flex: none; width: 2rem; height: 2rem; }
+#s-categories .chosen, #s-categories .chosen:hover { background: #fff; color: #111; font-weight: 600; }
+.stage { position: absolute; inset: 0 0 6.4rem 5.2rem; display: flex; gap: 2.4rem; align-items: center; padding: 1.2rem 2.4rem; }
+.media { flex: none; width: min(51vw, (100vh - 14.6rem) * 1.42); }
+#screen { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: .6rem; overflow: hidden; box-shadow: 0 1rem 3rem #000a; }
+#trailer { position: absolute; inset: 0; }
+#trailer iframe { width: 100%; height: 100%; border: 0; display: block; }
+#cover { position: absolute; inset: 0; background: center/cover #14171e; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.4rem; transition: opacity .6s; }
+#cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0003 40%, #000d); }
+#cover > * { position: relative; }
+#cover.gone { opacity: 0; pointer-events: none; }
+#s-message { font-size: 1.15rem; }
+.text { flex: 1; min-width: 0; align-self: stretch; padding-top: 1.8rem; display: flex; align-items: center; }
+#s-info { width: 100%; min-width: 0; }
+.head { display: flex; gap: 1.6rem; align-items: center; }
+.head > div { flex: 1; min-width: 0; }
+#s-poster { height: 15rem; max-width: 10.5rem; object-fit: contain; border-radius: .5rem; }
+h1 { font-size: 2.3rem; line-height: 1.1; margin: 0 0 1rem; }
+.icons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.icons span { display: inline-flex; align-items: center; gap: .5rem; background: #ffffff1c; border-radius: .4rem; padding: .4rem .85rem; font-size: 1.05rem; }
+.icons svg { width: 1.4rem; height: 1.4rem; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#s-description { font-size: 1.3rem; margin: 1.1rem 0; }
+.facts { display: flex; flex-direction: column; gap: .7rem; }
+.facts div > small { display: block; color: var(--dim); font-size: .95rem; }
+.facts strong { font-size: 1.25rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
+.facts .imdb { background: var(--gold); color: #000; border-radius: .25rem; padding: 0 .45rem; font-size: .95rem; font-weight: 800; }
+.facts img { height: 2rem; border-radius: .1rem; box-shadow: 0 0 0 1px #fff3; }
+.facts em { font-style: normal; color: var(--dim); font-size: .9rem; font-weight: 400; }
+#s-shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: .9rem; }
+#s-shots:empty { display: none; }
+#s-shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; display: block; }
+.actions { position: absolute; left: 0; right: 0; bottom: 0; height: 6.4rem; padding: 0 2.4rem; display: flex; gap: .8rem; align-items: center; background: #0d0f14; }
+.grow { flex: 1; }
+.actions .main { font-size: 1.15rem; padding: .65rem 1.8rem; }
+
+/* Small parts */
+.choices { display: flex; flex-wrap: wrap; gap: .75rem; }
+.choices .chosen { background: #fff; color: #111; font-weight: 600; }
+#toast { position: fixed; left: 50%; bottom: 6rem; transform: translateX(-50%); background: #3a1d20; border: 1px solid #8a3a3f; border-radius: .5rem; padding: .75rem 1.3rem; z-index: 30; max-width: 80vw; }
+
+/* Search: a third of the screen for examples, two thirds for four movies */
+#find { position: fixed; inset: 0; z-index: 8; background: var(--bg); padding: 1.2rem 2.4rem; display: flex; flex-direction: column; gap: 1rem; }
+.findbar { display: flex; gap: 1rem; align-items: center; }
+#q-text { flex: 1; min-width: 0; font-size: 1.6rem; padding: 0 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+#find .listening { background: #fff; color: #b3191d; }
+.findmain { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+#q-examples { display: flex; flex-direction: column; gap: .35rem; min-height: 0; overflow: hidden; }
+#q-examples h2 { margin: 0 0 .2rem; font-size: 1.2rem; color: var(--dim); font-weight: 400; }
+#q-examples button { flex: 1 1 0; min-height: 0; max-height: 3.2rem; padding: 0 1rem; font-size: 1.3rem; text-align: left; background: #ffffff14; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#q-examples button:hover, #q-examples .chosen { background: #fff; color: #111; }
+#q-results { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1.2rem; min-height: 0; }
+#q-results .card { display: flex; flex-direction: column; align-items: center; min-height: 0; min-width: 0; padding: .7rem; background: #ffffff12; }
+#q-results .card b { font-size: 1.45rem; line-height: 1.3; margin: .5rem 0 0; max-width: 100%; }
+#q-results .card small { display: none; }
+#q-results .art { flex: 1; min-height: 0; height: auto; aspect-ratio: 2 / 3; }
+#q-results .card:hover { background: #ffffff26; transform: none; }
+#q-results .art img { position: absolute; inset: 0; }
+
+/* Scrolling without a wheel */
+#scroll { position: fixed; right: 1.1rem; bottom: 1.6rem; z-index: 9; display: flex; flex-direction: column; gap: .6rem; }
+#scroll button { width: 4.4rem; height: 4.4rem; padding: 0; background: #39404f; font-size: 1.5rem; }
+#scroll button:hover { background: #fff; color: #111; }
+.row { position: relative; }
+/* Categories */
+#categories { padding: .2rem 3rem .6rem; }
+#categories button { font-size: 1.15rem; display: flex; align-items: center; gap: .7rem; padding: .6rem 1.3rem; }
+#categories svg { width: 2.1rem; height: 2.1rem; }
+.row h2 { display: flex; align-items: center; gap: .7rem; }
+.row h2 svg { width: 2rem; height: 2rem; }
+footer { padding: 0 6.4rem 2rem 3rem; color: #7d8494; font-size: .7rem; }
+
+/* Next movie: picture, name and arrow in one big button */
+#s-next { display: flex; align-items: center; gap: 1rem; height: 5.4rem; padding: .3rem 1.4rem .3rem .4rem; text-align: left; max-width: 32rem; }
+#s-next img { height: 100%; width: 3.4rem; object-fit: cover; border-radius: .3rem; }
+#s-next span { min-width: 0; }
+#s-next small { display: block; color: var(--dim); font-size: .95rem; }
+#s-next b { display: block; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#s-next i { font-style: normal; font-size: 1.4rem; }
+
+/* A series on the trailer screen: how much was seen, and its episodes */
+#s-series { margin: 0 0 1.1rem; }
+#s-seen { font-size: 1.1rem; }
+.seenline { height: .4rem; margin: .4rem 0 .9rem; border-radius: .2rem; background: #ffffff2b; overflow: hidden; }
+.seenline i { display: block; height: 100%; background: var(--accent); }
+#s-seasons, #s-episodes { display: flex; flex-wrap: wrap; gap: .5rem; }
+#s-seasons:not(:empty) { margin-bottom: .6rem; }
+#s-seasons button { padding: .35rem .8rem; font-size: 1rem; }
+#s-seasons .chosen { background: #fff; color: #111; }
+#s-episodes button { position: relative; min-width: 3.6rem; padding: .5rem .7rem; font-size: 1.2rem; font-weight: 600; background: #ffffff1f; overflow: hidden; }
+#s-episodes button:hover { background: #ffffff48; }
+#s-episodes .current { outline: 2px solid #fff; outline-offset: -2px; }
+#s-episodes i { position: absolute; left: 0; bottom: 0; height: .3rem; background: var(--accent); }
+
+/* Like and dislike: the same thumb, turned around */
+.vote { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.2rem; font-weight: 600; }
+.vote svg { width: 1.8rem; height: 1.8rem; }
+#s-dislike svg { transform: rotate(180deg); }
+.vote.chosen, .vote.chosen:hover { background: #fff; color: #111; }
+
+/* Small tips what can be said: they fade in, stay a few seconds and go. */
+.tip { flex: none; max-width: 34rem; color: var(--dim); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.tip.on { opacity: 1; }
+.tip b { color: var(--text); font-weight: 600; }
+#show > .tip { position: absolute; left: 7.6rem; top: .7rem; z-index: 1; color: #ffffffb0; }
+
+/* What the microphone of the remote hears */
+#voice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; width: max-content; max-width: 84vw; max-height: 96vh; overflow: hidden; padding: 1.6rem 2.8rem; border-radius: 1rem; background: #0d0f14f2; box-shadow: 0 0 4rem #000; font-size: 2.6rem; font-weight: 600; line-height: 1.25; text-align: center; }
+#voice.small { max-width: min(84vw, 62rem); font-size: 1.4rem; font-weight: 400; text-align: left; white-space: pre-line; line-height: 1.4; }
+#voice .commands { display: grid; grid-template-columns: auto 1fr; gap: .55rem 2rem; white-space: normal; }
+#voice h2 { margin: 0 0 1.2rem; font-size: 1.7rem; }
+#voice .commands b { color: var(--gold); font-weight: 600; }
+
+/* The language button: small, in the top right corner. It names the other language. */
+.language { font-size: .95rem; padding: .35rem 1rem; }
+#show > .language { position: absolute; right: 1.6rem; top: .5rem; min-height: 2.3rem; z-index: 2; }
